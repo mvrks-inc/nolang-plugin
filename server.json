@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.no-lang/nolang",
+  "title": "NoLang",
+  "description": "Make narrated videos from text with NoLang: script, visuals, voice and BGM.",
+  "repository": {
+    "url": "https://github.com/mvrks-inc/nolang-plugin",
+    "source": "github"
+  },
+  "websiteUrl": "https://no-lang.com",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.no-lang.com/agent/mcp"
+    }
+  ]
+}
