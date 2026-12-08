@@ -23,6 +23,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const argv = process.argv.slice(2);
+if (argv.includes("--help") || argv.includes("-h")) {
+  // The usage is the comment at the head of this file
+  const head = readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1);
+  const doc = head.slice(0, head.findIndex((line) => !line.startsWith("//")));
+  console.log(doc.map((line) => line.replace(/^\/\/ ?/, "")).join("\n"));
+  process.exit(0);
+}
 
 // The value after a flag, true when the flag stands alone (or another flag follows it), the default when it is absent
 function opt(flag, fallback) {
@@ -88,6 +95,10 @@ const weights = text(opt("--weights", "")).split(",").filter(Boolean).map(int);
 let fonts = JSON.parse(readFileSync(opt("--catalog", fileURLToPath(new URL("catalog.json", import.meta.url))), "utf8"));
 const expr = text(opt("--expr", "")).split(",").filter(Boolean);
 const avoid = text(opt("--avoid", "")).split(",").filter(Boolean);
+const knownCats = new Set(fonts.flatMap((r) => [r.cat, ...(r.cats ?? [])]));
+for (const c of cat) {
+  if (!knownCats.has(c)) fail(`unknown family: ${c} (known: ${[...knownCats].sort(byCodePoint).join(" ")})`);
+}
 const known = new Set(fonts.flatMap((r) => Object.keys(r.exprs ?? {})));
 for (const m of [...expr, ...avoid]) {
   if (!known.has(m)) fail(`unknown expression: ${m} (known: ${[...known].sort(byCodePoint).join(" ")})`);

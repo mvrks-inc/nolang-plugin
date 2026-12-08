@@ -6,7 +6,7 @@
 // The draft dir is one made with font_lineup.mjs on which `nolang draft stills <dir> <cut>` has been run (stills/<cut>/00_*.jpg).
 //
 // This works out which still holds each number and where its row is, and has `nolang observe sheet` put them together
-// (the image is made on NoLang's server: 10 credits) -> <out_dir>/sheet.jpg. The rows are, from the top: the reference cut-out,
+// (the image is made on NoLang's server: 1 credit) -> <out_dir>/sheet.jpg. The rows are, from the top: the reference cut-out,
 // then the numbers in the order given (printed after the sheet is made, with the font names).
 // How to run nolang is in the environment variable NOLANG (default: nolang on PATH; for the plugin, NOLANG="node <plugin>/cli/nolang.mjs").
 import { spawnSync } from "node:child_process";
