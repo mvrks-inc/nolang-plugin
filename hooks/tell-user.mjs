@@ -7,7 +7,7 @@
 // A notification reads as "NoLang said this", so it is shown only when the command is one plain call of the plugin's CLI, and
 // only when every URL or domain in the message is NoLang's (output of `cat file`, of `nolang …; something else`, or text
 // with a link from elsewhere is never shown — a fake link must not look like a NoLang notification)
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 // The JSON objects in the output, in order. nolang prints one pretty-printed object (from a line `{` to a line `}`); on a
@@ -123,7 +123,8 @@ export function onlyNolangUrls(text) {
   return true;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// realpath: the script path can run through a symlink (macOS /tmp and /var are links to /private), while import.meta.url is resolved
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const input = JSON.parse(readFileSync(0, "utf8"));
     const text = isNolangCommand(input.tool_input?.command) ? tellUserOf(input.tool_response?.stdout ?? input.error) : null;

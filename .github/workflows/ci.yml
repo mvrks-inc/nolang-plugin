@@ -19,6 +19,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      # プラグインの中身が正本 (packages/cli・skills・hooks) どおりか + hook の単体テスト (CLI 本体のテストは nolang-backend の CI)
+      # プラグインの中身が正本 (packages/cli・skills・hooks) どおりか + hook の単体テスト (CLI 本体のテストは別の CI)
       - run: npm run check
       # `claude plugin validate` は Claude Code が要るので手元で (`npm run validate`)

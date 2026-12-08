@@ -9,14 +9,14 @@ const HOOK = fileURLToPath(new URL("../../../hooks/tell-user.mjs", import.meta.u
 // The message is Japanese on purpose: the CLI writes `tell_user` in the user's language, so the hook must pass non-ASCII text through
 const MAKE_OUT = `started
 {
-  "tell_user": "動画が再生できるようになりました (続きは生成しながら伸びていきます):\\nhttps://dev.no-lang.com/video/abc",
+  "tell_user": "動画が再生できるようになりました (続きは生成しながら伸びていきます):\\nhttps://no-lang.com/video/abc",
   "next": "…",
   "ok": true
 }
 exit 0`;
 
 test("tellUserOf returns the tell_user string with its newlines, or null when there is none", () => {
-  assert.equal(tellUserOf(MAKE_OUT), "動画が再生できるようになりました (続きは生成しながら伸びていきます):\nhttps://dev.no-lang.com/video/abc");
+  assert.equal(tellUserOf(MAKE_OUT), "動画が再生できるようになりました (続きは生成しながら伸びていきます):\nhttps://no-lang.com/video/abc");
   assert.equal(tellUserOf('{"tell_user": "a \\"b\\""}\n{"tell_user": "the later one"}'), "the later one");
   assert.equal(tellUserOf("check OK"), null);
   assert.equal(tellUserOf(undefined), null);
@@ -27,7 +27,7 @@ const hook = (input) => execFileSync("node", [HOOK], { input: JSON.stringify({ t
 const run = (command, stdout) => hook({ tool_input: { command }, tool_response: { stdout } });
 
 test("the hook emits systemMessage only for tell_user printed by a nolang command", () => {
-  assert.deepEqual(JSON.parse(run(NOLANG, MAKE_OUT)), { systemMessage: "動画が再生できるようになりました (続きは生成しながら伸びていきます):\nhttps://dev.no-lang.com/video/abc" });
+  assert.deepEqual(JSON.parse(run(NOLANG, MAKE_OUT)), { systemMessage: "動画が再生できるようになりました (続きは生成しながら伸びていきます):\nhttps://no-lang.com/video/abc" });
   assert.equal(run(NOLANG, "check OK"), "");
   assert.equal(run("ls", "a.txt"), "");
   assert.equal(execFileSync("node", [HOOK], { input: "not json", encoding: "utf8" }), "");
@@ -95,7 +95,7 @@ test("which commands count as one plain nolang invocation", () => {
 });
 
 test("which links count as NoLang's", () => {
-  assert.equal(onlyNolangUrls("https://no-lang.com/video/abc and https://dev.no-lang.com/video/def"), true);
+  assert.equal(onlyNolangUrls("https://no-lang.com/video/abc and https://www.no-lang.com/video/def"), true);
   assert.equal(onlyNolangUrls("http://localhost:3000/video/abc"), true);
   assert.equal(onlyNolangUrls("a message without a URL. video_id: 1ececff2-2d52 (1-2 minutes, e.g. now)"), true);
   assert.equal(onlyNolangUrls("see no-lang.com/pricing"), true);
