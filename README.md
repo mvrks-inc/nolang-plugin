@@ -59,7 +59,7 @@ You can also use `/plugins` → Add Marketplace inside Codex. Restart after inst
 - The plugin has your own Claude Code or Codex write the script. Claude Code needs to be signed in with a claude.ai subscription. With API-key-only, Bedrock or Vertex setups, or when the `claude` / `codex` command cannot be used, the plugin has the AI of the current session write the draft instead.
 - Corporate HTTP proxies are not supported.
 - On every start, the plugin fetches the program body from `api.no-lang.com`, verifies its signature and runs it. A body with no signature, or with a signature that does not match, is not run.
-- The routine steps of making a video (checking the status, writing the draft, and so on), reading your account and searching NoLang's assets and templates run without a permission prompt. Anything that can send a local file still goes through Claude Code's normal permission prompt.
+- The routine steps of making a video (checking the status, writing the draft, and so on), reading your account and searching NoLang's assets and templates run without a permission prompt. Each search of assets (voices, BGM, fonts, …) or templates uses 5 NoLang credits. Anything that can send a local file still goes through Claude Code's normal permission prompt.
 - For questions and problems, open an issue at https://github.com/mvrks-inc/nolang-plugin/issues. Attach the result of asking your agent to "run nolang doctor", or the watch URL.
 
 ## Sign in (once)
@@ -95,8 +95,8 @@ Make one video in a different format by the same creator, based on this video
 - Recreating (`recreate-your-video`) measures how the original video's screens are built, how they move, its sound and its timing, writes the draft, and compares the rendered video with the original until it is fixed. It is best at diagrams, slides and caption-led videos. For a video built on live footage, the original's footage can be cut out and placed as it is, and AI clips (standard plan or higher) can make moving footage. Voices become NoLang voices, and real people are drawn so that no one can be identified unless you give their pictures as assets. NoLang voices tend to be slower than fast talk, so a quick back-and-forth gets longer.
 - Remixing (`remix-your-video`) keeps the creator (the style, the fixed frames, the voices and characters, the way of talking) and makes one new video: in "the same format" (the base's way of building the video, on another topic) or in "a different format" (who tells it, the flow and the layout of the screens change too). It is "the same format" only when you ask for it; otherwise it is "a different format". A video that is not in NoLang is recreated first.
 - Footage of the original video can be placed in the recreation.
-- Each render uses NoLang credits (every recreation counts as one video). AI clips, transcription and checking stills before rendering use credits separately. As a guide, recreating one 59-second vertical chat-screen drama took about 16 minutes and 258 credits (2026-11-16).
-- The tools need only `node`. The ones that measure the videos (`nolang observe`) run on NoLang's server and use 10 credits per call.
+- Each render uses NoLang credits (every recreation counts as one video). AI clips, transcription and checking stills before rendering use credits separately.
+- The tools need only `node`. The ones that measure the videos (`nolang observe`) run on NoLang's server and use 1 credit per call (analyze and clean, which go through the video, 5 per minute of it; voicetest, which makes voices, what the voices cost).
 
 ### Troubleshooting
 
