@@ -82,6 +82,22 @@ Make a video explaining tips for working from home, with a calm female voice and
 - To make a video in the form of a NoLang template, say something like "find a template for a product introduction and make it with that". "Make it like this video" with the URL of one of your own videos works the same way.
 - If you want the finished mp4, say "give me the mp4 link when it's done". "Fix this part of this video" makes a fixed video and keeps the original video.
 
+### Recreate your own video, or make another one like it
+
+You can recreate a video you have as an editable NoLang video, and make another video by the same creator from one of your own videos.
+
+```
+Recreate this video (~/Movies/ep01.mp4) with NoLang
+Make a video on "processing invoices" in the same way as this one (https://no-lang.com/video/…)
+Make one video in a different format by the same creator, based on this video
+```
+
+- Recreating (`recreate-your-video`) measures how the original video's screens are built, how they move, its sound and its timing, writes the draft, and compares the rendered video with the original until it is fixed. It is best at diagrams, slides and caption-led videos. For a video built on live footage, the original's footage can be cut out and placed as it is, and AI clips (standard plan or higher) can make moving footage. Voices become NoLang voices, and real people are drawn so that no one can be identified unless you give their pictures as assets. NoLang voices tend to be slower than fast talk, so a quick back-and-forth gets longer.
+- Remixing (`remix-your-video`) keeps the creator (the style, the fixed frames, the voices and characters, the way of talking) and makes one new video: in "the same format" (the base's way of building the video, on another topic) or in "a different format" (who tells it, the flow and the layout of the screens change too). It is "the same format" only when you ask for it; otherwise it is "a different format". A video that is not in NoLang is recreated first.
+- Footage of the original video can be placed in the recreation.
+- Each render uses NoLang credits (every recreation counts as one video). AI clips, transcription and checking stills before rendering use credits separately. As a guide, recreating one 59-second vertical chat-screen drama took about 16 minutes and 258 credits (2026-11-16).
+- The tools need only `node`. The ones that measure the videos (`nolang observe`) run on NoLang's server and use 10 credits per call.
+
 ### Troubleshooting
 
 | Symptom | What to do |

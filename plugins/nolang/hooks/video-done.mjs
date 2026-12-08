@@ -6,7 +6,7 @@
 // Exit code 2 wakes Claude and shows it stderr. Everything else exits 0 and says nothing: a command that started no video,
 // a video another run of this hook already watches, a video still generating at the time limit, any failure of the hook
 import { execFile } from "node:child_process";
-import { closeSync, mkdirSync, openSync, readFileSync, rmSync, statSync } from "node:fs";
+import { closeSync, mkdirSync, openSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,7 +54,9 @@ export function wakeMessage(videoId, status) {
   if (!stopped && Array.isArray(status.copyright) && status.copyright.length) {
     lines.push("Pass on the credit notice too (it must be shown when the video is published):", JSON.stringify(status.copyright));
   }
-  lines.push("Do not make the video again, and do not run other commands for this unless the user asks.");
+  lines.push(
+    "Do not make the video again, and do not run other commands for this unless the user asks — except the checks after completion that the skill you are following asks for (recreate-your-video and remix-your-video compare the finished video).",
+  );
   return lines.join("\n");
 }
 
@@ -87,7 +89,8 @@ function waitForStatus({ videoId, api, env }, cwd, cli = CLI) {
   });
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// realpath: the script path can run through a symlink (macOS /tmp and /var are links to /private), while import.meta.url is resolved
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   let code = 0;
   try {
     const input = JSON.parse(readFileSync(0, "utf8"));

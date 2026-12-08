@@ -187,7 +187,8 @@ export function approval(event, pluginRoot) {
   return null;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// realpath: the script path can run through a symlink (macOS /tmp and /var are links to /private), while import.meta.url is resolved
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const reason = approval(JSON.parse(readFileSync(0, "utf8")), process.env.CLAUDE_PLUGIN_ROOT);
     if (reason) process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "allow", permissionDecisionReason: reason } }) + "\n");

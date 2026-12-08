@@ -14,9 +14,9 @@ const PLAYABLE = `{\n  "ok": true,\n  "video_id": "${ID}",\n  "watch_url": "http
 
 test("generatingVideoOf picks the video of a command that started one, with the server the command used", () => {
   assert.deepEqual(generatingVideoOf(`${NOLANG} make dir --genre explain`, PLAYABLE), { videoId: ID, api: null, env: {} });
-  assert.deepEqual(generatingVideoOf(`NOLANG_CONFIG_DIR=/c ${NOLANG} edit dir ${ID} --api http://localhost:18000`, PLAYABLE), {
+  assert.deepEqual(generatingVideoOf(`NOLANG_CONFIG_DIR=/c ${NOLANG} edit dir ${ID} --api https://api.example.com`, PLAYABLE), {
     videoId: ID,
-    api: "http://localhost:18000",
+    api: "https://api.example.com",
     env: { NOLANG_CONFIG_DIR: "/c" },
   });
   assert.equal(generatingVideoOf(`${NOLANG} draft continue dir`, PLAYABLE)?.videoId, ID);
