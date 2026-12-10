@@ -96,7 +96,7 @@ Make one video in a different format by the same creator, based on this video
 - Remixing (`remix-your-video`) keeps the creator (the style, the fixed frames, the voices and characters, the way of talking) and makes one new video: in "the same format" (the base's way of building the video, on another topic) or in "a different format" (who tells it, the flow and the layout of the screens change too). It is "the same format" only when you ask for it; otherwise it is "a different format". A video that is not in NoLang is recreated first.
 - Footage of the original video can be placed in the recreation.
 - Each render uses NoLang credits (every recreation counts as one video). AI clips, transcription and checking stills before rendering use credits separately.
-- The tools need only `node`. The ones that measure the videos (`nolang observe`) run on NoLang's server and use 1 credit per call (analyze and clean, which go through the video, 5 per minute of it; voicetest, which makes voices, what the voices cost).
+- The tools need only `node`. The ones that measure the videos (`nolang observe`) run on NoLang's server and use 1 credit per call (analyze and clean, which go through the video, 5 per minute of it; voicetest, which makes voices, what the voices cost; layers, which splits a frame into layers with an image model, 10).
 
 ### Troubleshooting
 
