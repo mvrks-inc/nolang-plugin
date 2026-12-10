@@ -25,7 +25,7 @@ You are the reviewer of a recreated video. Watch the video below and return only
 - Intent: made the same as the reference. If anything was made different from the reference, 1–3 lines
 - Scope this time: <everything | only the fixed cuts and seconds>
 - Where to write images: <working directory>/work/review/ (do not write outside it)
-- Tools: <the way you run nolang, written out> observe (`observe compare <original> <to check> <dir> --auto 24`, `observe frames <video> <dir> --times … [--crop x,y,w,h] [--sheet]`, `observe sheet <dir> <image>…`). They run on NoLang's server, 1 credit per call: take many times in one `frames` call.
+- Tools: <the way you run nolang, written out> observe (`observe compare <original> <to check> <dir> --auto 24`, `observe frames <video> <dir> --times … [--crop x,y,w,h] [--sheet]`, `observe sheet <dir> <image>…`). They run on NoLang's server, 1 credit per call, and calls made side by side run one after another: put all the times you want to see in one `frames` call (up to 60).
 
 Yardstick (breakage; list it even if the original has the same thing): text spilling out of a board, a speech bubble or the screen / text sinking into the ground or the picture and unreadable / text or decorations over faces or eyes / people or things losing their shape (water, hands, etc. in AI clips) / made-up screens (a smartphone screen, etc.) unreadable / the screen black or frozen / hidden by an overlap. Always look at the first frame and the last frame.
 Do not list: differences not obvious at a glance (the holes in letters filling in slightly, a 0.2-second offset in an entrance or exit, etc.), things built as in the original video (silent pauses, etc.), and whether it looks like the reference.
