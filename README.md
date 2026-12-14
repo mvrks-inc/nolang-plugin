@@ -84,6 +84,12 @@ Make a video explaining tips for working from home, with a calm female voice and
 - To make a video in the form of a NoLang template, say something like "find a template for a product introduction and make it with that". "Make it like this video" with the URL of one of your own videos works the same way.
 - If you want the finished mp4, say "give me the mp4 link when it's done". "Fix this part of this video" makes a fixed video and keeps the original video.
 
+### Direct an avatar or character
+
+Try “Have this avatar introduce the new product. Wave hello, then look surprised when announcing the price.” Before writing the script, the agent checks which expressions and gestures the avatar can use. For a registered character it also checks the available voice styles and what the character can do in each costume.
+
+You can also ask “What gestures can this avatar make?” Check an avatar with `nolang assets inspect avatar <id>` or a registered character with `nolang character inspect <id>`. On the MCP connector, the corresponding tools are `nolang_assets_inspect` and `nolang_character_inspect`.
+
 ### Recreate your own video, or make another one like it
 
 You can recreate a video you have as an editable NoLang video, and make another video by the same creator from one of your own videos.
