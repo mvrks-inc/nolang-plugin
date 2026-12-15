@@ -1,11 +1,11 @@
 # NoLang Skill (Claude Code / Codex plugin · MCP connector)
 [English](README.md) | 日本語
 
-**[NoLang](https://no-lang.com)** は動画生成 AI のサービスです。作りたい動画を言葉で伝えると、台本・ナレーション・絵・BGM のそろった動画ができます。このプラグインを入れると、Claude Code や Codex に動画を頼んで、見るためのリンクを受け取れます。
+**[NoLang](https://no-lang.com/?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)** は動画生成 AI のサービスです。作りたい動画を言葉で伝えると、台本・ナレーション・絵・BGM のそろった動画ができます。このプラグインを入れると、Claude Code や Codex に動画を頼んで、見るためのリンクを受け取れます。
 
 1. 下の「入れる」のコマンド 1 行でプラグインを入れ、Claude Code / Codex を起動し直します。
 2. 「動画生成 AI の NoLang でできることを 60 秒で紹介する動画を作って」のように頼みます。
-3. 初回はブラウザで NoLang へのログインを求められます。NoLang のアカウントが要りますが、その画面で作れます (プランと料金: https://no-lang.com/pricing )。1〜2 分で視聴用のリンクが出て、動画は NoLang のアカウントに残ります。
+3. 初回はブラウザで NoLang へのログインを求められます。NoLang のアカウントが要りますが、その画面で作れます（[プランと料金](https://no-lang.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)）。1〜2 分で視聴用のリンクが出て、動画は NoLang のアカウントに残ります。
 
 **NoLang Skill** は NoLang を AI エージェントから使う 2 つの方法 (このプラグインと MCP コネクタ) の総称です。このリポジトリはプラグインを配っています (Apache-2.0)。
 

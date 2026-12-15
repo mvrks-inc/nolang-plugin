@@ -27,7 +27,7 @@ The user cannot see command and tool output. Whether the user can open the video
 
 - **Do not bring up credit, the balance, prices or what a video will cost on your own** — not before making a video and not after it. Whether a video can be made is decided by the NoLang server (`nolang make` asks it before starting). Never work it out yourself from the balance or the length. When it can, say nothing about credit. When it cannot, pass on the `tell_user` (the reason and the URL that resolves it) and nothing else.
 - When the user asks, run `nolang account` and pass on what it reports. It consumes nothing. If it reports `can_generate: false`, do not make the video: pass on its `tell_user` and stop.
-- Rules such as the price list, plans, commercial use and retention period are on the NoLang website: pricing https://no-lang.com/pricing , terms https://no-lang.com/terms , FAQ https://no-lang.com/faq . Do not answer by guessing what you do not know; read these pages or point the user to them.
+- For prices, plans, commercial use and retention periods, see NoLang's [pricing page](https://no-lang.com/pricing?utm_source=nolang-skill&utm_medium=referral&utm_campaign=nolang-plugin), [terms](https://no-lang.com/terms?utm_source=nolang-skill&utm_medium=referral&utm_campaign=nolang-plugin) and [FAQ](https://no-lang.com/faq?utm_source=nolang-skill&utm_medium=referral&utm_campaign=nolang-plugin). Read these pages or share the relevant link with the user. Do not guess.
 - If running `nolang make` stops at a permission prompt, ask the user for permission. Do not estimate what a video will cost.
 
 ## 0. Which way to make it
