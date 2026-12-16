@@ -3,7 +3,11 @@
 
 **[NoLang](https://no-lang.com/?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)** は動画生成 AI のサービスです。作りたい動画を言葉で伝えると、台本・ナレーション・絵・BGM のそろった動画ができます。このプラグインを入れると、Claude Code や Codex に動画を頼んで、見るためのリンクを受け取れます。
 
-1. 下の「入れる」のコマンド 1 行でプラグインを入れ、Claude Code / Codex を起動し直します。
+https://github.com/user-attachments/assets/c621ffc8-3f68-4c17-b86f-e359ab22f3ef
+
+<sub>この動画も NoLang Skill で制作しました（19 秒）。 [BGM](https://otologic.jp/free/bgm/short-loop01.html)・効果音提供 [Otologic](https://otologic.jp/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）</sub>
+
+1. 下の手順でプラグインを入れ、エージェントを再起動します。Claude Code は 1 コマンド、Codex は 2 コマンドです。
 2. 「動画生成 AI の NoLang でできることを 60 秒で紹介する動画を作って」のように頼みます。
 3. 初回はブラウザで NoLang へのログインを求められます。NoLang のアカウントが要りますが、その画面で作れます（[プランと料金](https://no-lang.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)）。1〜2 分で視聴用のリンクが出て、動画は NoLang のアカウントに残ります。
 

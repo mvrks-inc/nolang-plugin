@@ -3,7 +3,11 @@ English | [日本語](README.ja.md)
 
 **[NoLang](https://no-lang.com/?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)** is an AI video generation service: you describe a video in plain words and it makes one with a script, narration, pictures and BGM. With this plugin you ask Claude Code or Codex for a video and get back a link to watch it.
 
-1. Install the plugin (one command, under "Install" below) and restart Claude Code / Codex.
+https://github.com/user-attachments/assets/6c1969ec-39c9-46ad-9b5b-1e27094bf0ee
+
+<sub>Made with NoLang Skill (18 seconds). [Music](https://otologic.jp/free/bgm/short-loop01.html) and sound effects by [Otologic](https://otologic.jp/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).</sub>
+
+1. Follow the [installation instructions](#install-once) for your agent (one command for Claude Code, two for Codex), then restart it.
 2. Ask: "Make a 60-second video introducing what you can do with NoLang, the AI video generator".
 3. The first time, you are asked to sign in to NoLang in the browser. You need a NoLang account, which you can create on that screen (see [plans and pricing](https://no-lang.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)). A watch link appears in 1–2 minutes, and the video is kept in your NoLang account.
 
