@@ -39,6 +39,7 @@ Choose by where you are running. The default is §S: run `nolang make` once — 
 | Claude Code | `nolang make` (the `claude` engine, the default; no `--engine`) — the local `claude` CLI writes as the author, staff and fixer. Playback starts in about a minute and a half |
 | Codex (the CLI, the Codex app, the Codex in the ChatGPT desktop app) | `nolang make … --engine codex` — prefer it even when subagents are available |
 | The Claude desktop app's Code tab or Cowork | With a `claude` command, the same as Claude Code (recommended). With no `claude` command (`engines` in the output of `nolang auth status` has no `claude`): `nolang make … --engine subagents`, following `subagents-engine.md` — this session's subagents write. In the Code tab, the `tell_user` at sign-in or with the video's link also recommends installing the Claude Code CLI (at most once a day) — pass it on as written; do not add your own |
+| Antigravity (the app, the IDE, the CLI) | `nolang make … --engine subagents`, following `subagents-engine.md` — this session's subagents write. When it does not work, `--engine nolang` |
 
 - **When the engine above does not work, add `--engine` to the same `nolang make`** (in a new dir): first `--engine subagents`, then `--engine nolang`.
 - **`--engine subagents`** (this session's subagents write; follow `subagents-engine.md` — the same steps and modes). Switch to it when:

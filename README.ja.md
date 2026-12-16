@@ -9,13 +9,16 @@
 
 **NoLang Skill** は NoLang を AI エージェントから使う 2 つの方法 (このプラグインと MCP コネクタ) の総称です。このリポジトリはプラグインを配っています (Apache-2.0)。
 
-使い方は AI ツールで決まります。1 つの AI ツールにはプラグインか MCP コネクタのどちらか 1 つを入れます。
+使い方は AI ツールで決まります。1 つの AI ツールにはプラグインか MCP コネクタのどちらか 1 つを入れます (どちらも使える Antigravity では、1 つを選びます)。
 
 | AI ツール | 使い方 |
 |---|---|
 | Claude Code | プラグイン |
 | Codex (CLI・Codex のアプリ・ChatGPT のデスクトップアプリの中の Codex。IDE 拡張ではプラグインを使えません) | プラグイン |
 | Claude のデスクトップアプリ (Code タブ・Cowork) | プラグイン (Claude Code の CLI も入れるのがおすすめ) |
+| Antigravity (アプリ・IDE・CLI) | プラグイン (または MCP コネクタ。「入れる」を参照) |
+| Muse | MCP コネクタ (Muse にチャットで追加を頼みます。「入れる」を参照) |
+| Grok Bot | MCP コネクタ `https://api.no-lang.com/agent/mcp` (自分で足すコネクタとして足します。「入れる」を参照) |
 | claude.ai・ChatGPT のアプリ・Gemini・Cursor などその他 | MCP コネクタ `https://api.no-lang.com/agent/mcp` |
 
 ## 入れる (1 回だけ)
@@ -55,6 +58,26 @@ codex plugin add nolang@nolang
 ```
 
 Codex の中の `/plugins` → Add Marketplace でも入ります。入れたら起動し直します (Claude Code は `/reload-plugins` でもかまいません)。
+
+**Antigravity** (プラグイン)
+
+```
+agy plugin install https://github.com/mvrks-inc/nolang-plugin
+```
+
+ターミナルで実行し、新しい会話を始めます。プラグインは `~/.gemini/config/plugins/` に入り、Antigravity はどのワークスペースでもここからプラグインを読みます。更新は同じコマンドをもう一度実行します (入っているプラグインを置き換えます)。Antigravity では、リンクは通知には出ず、動画が完成してもエージェントに知らせが届きません。完成したかは「動画できた？」とエージェントに聞きます。
+
+プラグインの代わりに MCP コネクタを足すこともできます。`~/.gemini/config/mcp_config.json` の `mcpServers` に `"nolang": { "serverUrl": "https://api.no-lang.com/agent/mcp" }` を足し (または `agy mcp add nolang https://api.no-lang.com/agent/mcp` を実行し)、NoLang にログインします。CLI では、`/mcp` で `nolang` → **Authenticate** を選び、ブラウザに出る NoLang の画面で「許可」を押して、次の画面に出るコードを CLI に貼ります。
+
+**Muse** (MCP コネクタ): 入れる物はありません。
+
+1. Muse に「NoLang Skill をコネクタに追加して」と送ります。
+2. NoLang のログイン画面で「許可」を押します。
+3. 「〇〇の動画を NoLang で作って」と頼みます。
+
+動画の再生がなかなか始まらない時は、Muse があなたの承認を待っていることがあります。チャットの入力欄の上に「レビューが必要」と出ていたら、押して承認します。
+
+**Grok Bot** (MCP コネクタ): デスクトップアプリで、サイドバーの **Connect apps** を開き、下の **Add a custom connector** を選びます。**Name** に `NoLang`、**Type** は **Remote HTTPS**、**Server URL** に `https://api.no-lang.com/agent/mcp` を入れ (HTTP headers と Client ID は空のまま)、**Add plugin** を押します。**Manage plugins and skills** の一覧に NoLang が出るので、その **Connect** を押し、ブラウザで NoLang にログインして「許可」を押します。**Connected** になったら、あとは「〇〇の動画を NoLang で作って」のように頼みます。
 
 ### 前提と制限
 
@@ -127,7 +150,7 @@ claude plugin marketplace update nolang
 claude plugin update nolang@nolang
 ```
 
-続けて Claude Code を起動し直すか、`/reload-plugins` を実行します。ログインは残ります。Codex では `codex plugin marketplace upgrade nolang` → `codex plugin remove nolang@nolang` → `codex plugin add nolang@nolang` の順に実行し、起動し直します。
+続けて Claude Code を起動し直すか、`/reload-plugins` を実行します。ログインは残ります。Codex では `codex plugin marketplace upgrade nolang` → `codex plugin remove nolang@nolang` → `codex plugin add nolang@nolang` の順に実行し、起動し直します。Antigravity では `agy plugin install https://github.com/mvrks-inc/nolang-plugin` をもう一度実行し、新しい会話を始めます。
 
 ## エージェントが入れる時の手順
 
@@ -143,5 +166,7 @@ claude plugin update nolang@nolang
    }
    ```
 3. Codex: `codex plugin marketplace add mvrks-inc/nolang-plugin` → `codex plugin add nolang@nolang` の順に実行し、利用者に新しい session を頼みます。
-4. Cowork・claude.ai・その他のアプリ: エージェントは自分では入れられません。Cowork なら上の「入れる」の手順を、プラグインの無いアプリなら MCP コネクタの URL `https://api.no-lang.com/agent/mcp` を利用者に伝えます。
-5. `node` が無い (`node --version` が失敗するか 20 未満): 最初の動画の前に、https://nodejs.org/ (かパッケージマネージャー) で Node.js 20 以上を入れてもらいます。
+4. Antigravity: `agy plugin install https://github.com/mvrks-inc/nolang-plugin` を実行し、利用者に新しい会話を頼みます。
+5. Grok Bot: 上の「入れる」の Grok Bot の手順 (自分で足すコネクタを足し、**Connect** を押す) を利用者に伝えます。
+6. Cowork・claude.ai・その他のアプリ: エージェントは自分では入れられません。Cowork なら上の「入れる」の手順を、プラグインの無いアプリなら MCP コネクタの URL `https://api.no-lang.com/agent/mcp` を利用者に伝えます。
+7. `node` が無い (`node --version` が失敗するか 20 未満): 最初の動画の前に、https://nodejs.org/ (かパッケージマネージャー) で Node.js 20 以上を入れてもらいます。
