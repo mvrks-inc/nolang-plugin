@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Claude Code hook (PreToolUse of Bash / Write / Read): approves, without a permission prompt, the `nolang` commands
-// that cannot send a local file — so that making one video does not ask the user dozens of times (a worker takes a job
+// Claude Code hook (PreToolUse of Bash / Write / Read; also run by Antigravity): approves, without a permission prompt,
+// the `nolang` commands that cannot send a local file — so that making one video does not ask the user dozens of times (a worker takes a job
 // and writes a part file again and again), and so that a question about the account or a search of NoLang's assets
 // or templates does not stop. It approves exactly three things:
 //   1. one plain command of this plugin's own CLI (`node <plugin>/cli/nolang.mjs …`) that cannot send a local file:
@@ -12,6 +12,9 @@
 //   2. a write of a job's part file inside the working directory (`…/stream/jobs/<job>/parts/NNN.txt`), with no symlink
 //      on the way
 //   3. a read of this plugin's own skill documents (they live outside the working directory)
+// The same hook runs in Antigravity, which installs this plugin with `agy plugin install` and gives the tool call as
+// `toolCall` (`run_command` / `write_file` / `read_file`) instead of `tool_name` / `tool_input`; there the decision is
+// `auto_approve` (`allow` does not skip the prompt there).
 // Everything else — an upload (`assets upload`, `make --speech`), a flag that reads a file (`make --request-file`),
 // a command that changes a setting (`account --language`), another endpoint (`--api`), a command chained to something
 // else, a word the shell would expand, any other file — gets no decision here and goes through the normal permission flow.
@@ -151,21 +154,31 @@ export function isPlumbingCommand(command, pluginRoot, cwd, { subagent = false }
 }
 
 // Is the path a part file of a `nolang make` job inside the working directory? The parts directory must already exist
-// (the CLI makes it before posting the job) and be reached without a symlink, and the file must not be a symlink
+// (the CLI makes it before posting the job) and be reached without a symlink, and the file must not be a symlink. The CLI
+// prints physical paths, so the working directory is matched both as given and as its realpath (macOS /tmp is /private/tmp)
 export function isPartFile(path, cwd) {
-  const base = String(cwd ?? "").replace(/\/+$/, "");
+  const given = String(cwd ?? "").replace(/\/+$/, "");
   const file = String(path ?? "");
-  if (!base.startsWith("/") || !file.startsWith(`${base}/`) || /[\\\0]/.test(file)) return false;
-  const rel = file.slice(base.length + 1);
-  if (!rel.split("/").every((segment) => segment && segment !== "." && segment !== "..")) return false;
-  if (!/(^|\/)stream\/jobs\/[\w-]+\/parts\/\d{3}\.txt$/.test(rel)) return false;
+  if (!given.startsWith("/") || /[\\\0]/.test(file)) return false;
+  let real;
   try {
-    if (realpathSync(posix.dirname(file)) !== posix.join(realpathSync(base), posix.dirname(rel))) return false;
-    const st = lstatSync(file, { throwIfNoEntry: false });
-    return !st || (st.isFile() && st.nlink === 1); // not a symlink, and not a hard link to a file elsewhere
+    real = realpathSync(given);
   } catch {
     return false;
   }
+  return [given, real].some((base) => {
+    if (!file.startsWith(`${base}/`)) return false;
+    const rel = file.slice(base.length + 1);
+    if (!rel.split("/").every((segment) => segment && segment !== "." && segment !== "..")) return false;
+    if (!/(^|\/)stream\/jobs\/[\w-]+\/parts\/\d{3}\.txt$/.test(rel)) return false;
+    try {
+      if (realpathSync(posix.dirname(file)) !== posix.join(real, posix.dirname(rel))) return false;
+      const st = lstatSync(file, { throwIfNoEntry: false });
+      return !st || (st.isFile() && st.nlink === 1); // not a symlink, and not a hard link to a file elsewhere
+    } catch {
+      return false;
+    }
+  });
 }
 
 // Is the path one of this plugin's skill documents?
@@ -187,11 +200,31 @@ export function approval(event, pluginRoot) {
   return null;
 }
 
+// An Antigravity event (`toolCall`) in the shape `approval` reads, or null for a tool this hook does not approve. A call is
+// a subagent's unless its conversation is the top-level one (`rootConversationId`; without it, it is taken as a subagent's)
+const ANTIGRAVITY_TOOLS = { run_command: ["Bash", "CommandLine", "command"], write_file: ["Write", "Path", "file_path"], read_file: ["Read", "Path", "file_path"] };
+export function fromAntigravity(event) {
+  const tool = ANTIGRAVITY_TOOLS[event?.toolCall?.name];
+  if (!tool) return null;
+  const [name, from, to] = tool;
+  const topLevel = Boolean(event.rootConversationId) && event.conversationId === event.rootConversationId;
+  return { tool_name: name, tool_input: { [to]: event.toolCall.args?.[from] }, cwd: event.cwd, ...(topLevel ? {} : { agent_id: String(event.conversationId ?? "") || "subagent" }) };
+}
+
 // realpath: the script path can run through a symlink (macOS /tmp and /var are links to /private), while import.meta.url is resolved
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const reason = approval(JSON.parse(readFileSync(0, "utf8")), process.env.CLAUDE_PLUGIN_ROOT);
-    if (reason) process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "allow", permissionDecisionReason: reason } }) + "\n");
+    const event = JSON.parse(readFileSync(0, "utf8"));
+    if (event?.toolCall) {
+      // Antigravity: the plugin root is PLUGIN_ROOT, or the directory above this file (hooks run in the plugin's folder)
+      const root = process.env.PLUGIN_ROOT || fileURLToPath(new URL("..", import.meta.url));
+      const reason = approval(fromAntigravity(event), root);
+      // `auto_approve`, not `allow`: in Antigravity, `allow` still leaves the permission prompt
+      if (reason) process.stdout.write(JSON.stringify({ decision: "auto_approve", reason }) + "\n");
+    } else {
+      const reason = approval(event, process.env.CLAUDE_PLUGIN_ROOT);
+      if (reason) process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "allow", permissionDecisionReason: reason } }) + "\n");
+    }
   } catch {
     // no decision — the normal permission flow asks the user
   }

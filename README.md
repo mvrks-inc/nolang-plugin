@@ -9,13 +9,16 @@ English | [日本語](README.ja.md)
 
 **NoLang Skill** is the name for the two ways to use NoLang from AI agents: this plugin and the MCP connector. This repository distributes the plugin (Apache-2.0).
 
-The way depends on the AI tool. Install only one per AI tool: the plugin or the MCP connector.
+The way depends on the AI tool. Install only one per AI tool: the plugin or the MCP connector (in Antigravity, where both work, choose one).
 
 | AI tool | Way |
 |---|---|
 | Claude Code | Plugin |
 | Codex (the CLI, the Codex app, the Codex in the ChatGPT desktop app; the IDE extension does not support plugins) | Plugin |
 | The Claude desktop app (Code tab, Cowork) | Plugin (we recommend also installing the Claude Code CLI) |
+| Antigravity (the app, the IDE, the CLI) | Plugin (or the MCP connector; see "Install") |
+| Muse | MCP connector (ask Muse in the chat to add it; see "Install") |
+| Grok Bot | MCP connector `https://api.no-lang.com/agent/mcp` (add it as a custom connector; see "Install") |
 | claude.ai, the ChatGPT app, Gemini, Cursor and other clients | MCP connector `https://api.no-lang.com/agent/mcp` |
 
 ## Install (once)
@@ -55,6 +58,26 @@ codex plugin add nolang@nolang
 ```
 
 You can also use `/plugins` → Add Marketplace inside Codex. Restart after installing (in Claude Code, `/reload-plugins` also works).
+
+**Antigravity** (plugin)
+
+```
+agy plugin install https://github.com/mvrks-inc/nolang-plugin
+```
+
+Run it in a terminal, then start a new conversation. The plugin goes to `~/.gemini/config/plugins/`, from which Antigravity loads plugins in every workspace. To update, run the same command again (it replaces the installed plugin). In Antigravity, the link does not appear in a notification, and nothing tells the agent when the video is complete: to know, ask the agent "Is the video done?".
+
+Instead of the plugin, you can add the MCP connector: add `"nolang": { "serverUrl": "https://api.no-lang.com/agent/mcp" }` to `mcpServers` in `~/.gemini/config/mcp_config.json` (or run `agy mcp add nolang https://api.no-lang.com/agent/mcp`), then sign in to NoLang. In the CLI: run `/mcp`, choose `nolang` → **Authenticate**, press "Allow" on NoLang's screen in the browser, and paste the code shown on the next page into the CLI.
+
+**Muse** (MCP connector): there is nothing to install.
+
+1. Send Muse: "Add NoLang Skill as a connector".
+2. On NoLang's sign-in screen, press "Allow".
+3. Ask: "Make a video about … with NoLang".
+
+If the video does not start playing for a while, Muse may be waiting for your approval: if a review request appears above the chat box, open it and approve.
+
+**Grok Bot** (MCP connector): in the desktop app, open **Connect apps** from the sidebar and choose **Add a custom connector** at the bottom. Enter `NoLang` as the **Name**, choose **Remote HTTPS** as the **Type**, enter `https://api.no-lang.com/agent/mcp` as the **Server URL** (leave the headers and the Client ID empty) and choose **Add plugin**. NoLang appears in the list under **Manage plugins and skills**: choose its **Connect**, sign in to NoLang in the browser and press "Allow". When it shows **Connected**, ask something like "Make a video about … with NoLang".
 
 ### Requirements and limits
 
@@ -127,7 +150,7 @@ claude plugin marketplace update nolang
 claude plugin update nolang@nolang
 ```
 
-Then restart Claude Code (or run `/reload-plugins`). Your login is kept. Codex: `codex plugin marketplace upgrade nolang` → `codex plugin remove nolang@nolang` → `codex plugin add nolang@nolang` → restart.
+Then restart Claude Code (or run `/reload-plugins`). Your login is kept. Codex: `codex plugin marketplace upgrade nolang` → `codex plugin remove nolang@nolang` → `codex plugin add nolang@nolang` → restart. Antigravity: run `agy plugin install https://github.com/mvrks-inc/nolang-plugin` again, then start a new conversation.
 
 ## Installing for an agent
 
@@ -143,5 +166,7 @@ Steps for an AI agent asked to "install the NoLang plugin". Run each command as 
    }
    ```
 3. **Codex**: `codex plugin marketplace add mvrks-inc/nolang-plugin`, then `codex plugin add nolang@nolang`, then ask the user to start a new session.
-4. **Cowork, claude.ai and other apps**: you cannot install it yourself. Give the user the Cowork steps under "Install" above, or, for apps without the plugin, the MCP connector URL `https://api.no-lang.com/agent/mcp`.
-5. **`node` is missing** (`node --version` fails or is below 20): ask the user to install Node.js 20 or later from https://nodejs.org/ (or with their package manager) before the first video.
+4. **Antigravity**: `agy plugin install https://github.com/mvrks-inc/nolang-plugin`, then ask the user to start a new conversation.
+5. **Grok Bot**: give the user the Grok Bot steps under "Install" above (add the custom connector, then **Connect**).
+6. **Cowork, claude.ai and other apps**: you cannot install it yourself. Give the user the Cowork steps under "Install" above, or, for apps without the plugin, the MCP connector URL `https://api.no-lang.com/agent/mcp`.
+7. **`node` is missing** (`node --version` fails or is below 20): ask the user to install Node.js 20 or later from https://nodejs.org/ (or with their package manager) before the first video.

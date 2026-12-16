@@ -174,6 +174,18 @@ test("only a part file of a nolang make job inside the working directory is appr
   assert.equal(isPartFile(`${w}/..\\..\\x/stream/jobs/a/parts/001.txt`, w), false);
 });
 
+test("a part file given by its physical path is approved when the working directory is reached through a symlink", (t) => {
+  // macOS /tmp is a symlink to /private/tmp: the agent's cwd is /tmp/…, while the CLI prints /private/tmp/…
+  const w = realpathSync(mkdtempSync(join(tmpdir(), "allow-nolang-")));
+  t.after(() => rmSync(w, { recursive: true, force: true }));
+  for (const dir of ["real/cwd/v", "real/other"]) mkdirSync(join(w, dir, "stream/jobs/author/parts"), { recursive: true });
+  symlinkSync(join(w, "real"), join(w, "link"));
+  assert.equal(isPartFile(`${w}/real/cwd/v/stream/jobs/author/parts/001.txt`, `${w}/link/cwd`), true);
+  assert.equal(isPartFile(`${w}/link/cwd/v/stream/jobs/author/parts/001.txt`, `${w}/link/cwd`), true);
+  // still only inside the working directory
+  assert.equal(isPartFile(`${w}/real/other/stream/jobs/author/parts/001.txt`, `${w}/link/cwd`), false);
+});
+
 test("only this plugin's skill documents are approved for reading", () => {
   assert.equal(isSkillDocument(`${ROOT}/skills/make-video/subagents-engine.md`, ROOT), true);
   assert.equal(isSkillDocument(`${ROOT}/skills/../../secrets.txt`, ROOT), false);
@@ -192,4 +204,21 @@ test("the hook prints an allow decision for plumbing and nothing for anything el
   assert.equal(hook({ tool_name: "Write", tool_input: { file_path: `${W}/README.md` }, cwd: W }), "");
   assert.equal(hook({ tool_name: "Edit", tool_input: { file_path: `${W}/nolang-videos/a/stream/jobs/author/parts/001.txt` }, cwd: W }), "");
   assert.equal(approval(null, ROOT), null);
+});
+
+test("in Antigravity (toolCall), the hook prints auto_approve for the same calls, and a subagent gets only job take", () => {
+  const hook = (event, env = { PLUGIN_ROOT: ROOT }) => execFileSync("node", [HOOK], { input: JSON.stringify(event), encoding: "utf8", env: { ...process.env, CLAUDE_PLUGIN_ROOT: "", ...env } });
+  const top = { conversationId: "c1", rootConversationId: "c1", cwd: W, hookEventName: "PreToolUse" };
+  const run = (command, at = top) => ({ ...at, toolCall: { id: "t1", name: "run_command", args: { CommandLine: command, WaitMsBeforeAsync: 5000 } } });
+  assert.deepEqual(JSON.parse(hook(run(`${CLI} make ./a --genre explain --request x`))), { decision: "auto_approve", reason: "NoLang plugin: its own nolang command (it cannot send a local file)" });
+  assert.equal(JSON.parse(hook({ ...top, toolCall: { id: "t2", name: "read_file", args: { Path: `${ROOT}/skills/make-video/SKILL.md` } } })).decision, "auto_approve");
+  assert.equal(hook(run(`${CLI} assets upload ${W}/a.png`)), "");
+  // a subagent's conversation, or one with no rootConversationId, gets only `job take`
+  for (const at of [{ ...top, conversationId: "c2" }, { conversationId: "c1", cwd: W }]) {
+    assert.equal(hook(run(`${CLI} make ./a --genre explain --request x`, at)), "");
+    assert.equal(JSON.parse(hook(run(`${CLI} job take ${W}/a opus-low`, at))).decision, "auto_approve");
+  }
+  // without PLUGIN_ROOT, the plugin root is the directory above hooks/
+  const repo = fileURLToPath(new URL("../../..", import.meta.url)).replace(/\/+$/, "");
+  assert.equal(JSON.parse(hook(run(`node ${repo}/cli/nolang.mjs auth status`), {})).decision, "auto_approve");
 });
