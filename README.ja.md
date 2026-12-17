@@ -7,10 +7,6 @@ https://github.com/user-attachments/assets/c621ffc8-3f68-4c17-b86f-e359ab22f3ef
 
 <sub>この動画も NoLang Skill で制作しました（19 秒）。 [BGM](https://otologic.jp/free/bgm/short-loop01.html)・効果音提供 [Otologic](https://otologic.jp/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）</sub>
 
-1. 下の手順でプラグインを入れ、エージェントを再起動します。Claude Code は 1 コマンド、Codex は 2 コマンドです。
-2. 「動画生成 AI の NoLang でできることを 60 秒で紹介する動画を作って」のように頼みます。
-3. 初回はブラウザで NoLang へのログインを求められます。NoLang のアカウントが要りますが、その画面で作れます（[プランと料金](https://no-lang.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)）。1〜2 分で視聴用のリンクが出て、動画は NoLang のアカウントに残ります。
-
 **NoLang Skill** は NoLang を AI エージェントから使う 2 つの方法 (このプラグインと MCP コネクタ) の総称です。このリポジトリはプラグインを配っています (Apache-2.0)。
 
 使い方は AI ツールで決まります。1 つの AI ツールにはプラグインか MCP コネクタのどちらか 1 つを入れます (どちらも使える Antigravity では、1 つを選びます)。
@@ -20,12 +16,20 @@ https://github.com/user-attachments/assets/c621ffc8-3f68-4c17-b86f-e359ab22f3ef
 | Claude Code | プラグイン |
 | Codex (CLI・Codex のアプリ・ChatGPT のデスクトップアプリの中の Codex。IDE 拡張ではプラグインを使えません) | プラグイン |
 | Claude のデスクトップアプリ (Code タブ・Cowork) | プラグイン (Claude Code の CLI も入れるのがおすすめ) |
-| Antigravity (アプリ・IDE・CLI) | プラグイン (または MCP コネクタ。「入れる」を参照) |
-| Muse | MCP コネクタ (Muse にチャットで追加を頼みます。「入れる」を参照) |
-| Grok Bot | MCP コネクタ `https://api.no-lang.com/agent/mcp` (自分で足すコネクタとして足します。「入れる」を参照) |
+| Antigravity (アプリ・IDE・CLI) | プラグイン (または MCP コネクタ。「インストール」を参照) |
+| Muse | MCP コネクタ (Muse にチャットで追加を頼みます。「インストール」を参照) |
+| Grok Bot | MCP コネクタ `https://api.no-lang.com/agent/mcp` (自分で足すコネクタとして足します。「インストール」を参照) |
 | claude.ai・ChatGPT のアプリ・Gemini・Cursor などその他 | MCP コネクタ `https://api.no-lang.com/agent/mcp` |
 
-## 入れる (1 回だけ)
+## はじめ方
+
+1. 下の「インストール」の手順でプラグインを入れ、エージェントを再起動します。
+2. 「動画生成 AI の NoLang でできることを 60 秒で紹介する動画を作って」のように頼みます。
+3. 初回はブラウザで NoLang へのログインを求められます。依頼してから 1〜2 分で、視聴用のリンクが出ます。
+
+NoLang には無料の Free プランがあり、動画を 3 回まで作って試せます（[プランと料金](https://no-lang.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)）。
+
+## インストール (初回のみ)
 
 プラグインには **Node.js 20 以上** が要ります (Claude Code には入っていないので、[nodejs.org](https://nodejs.org/) から別に入れます)。MCP コネクタは何も入れず、アプリに追加するだけで使えます。
 
@@ -108,6 +112,7 @@ claude.ai などの MCP コネクタを使うアプリでは、コネクタに `
 - 1〜2 分で視聴 URL が出ます。Claude Code ではエージェントの返事より先に、通知にもリンクが出ます。生成中から再生でき、続きは見ている間に伸びます。Claude Code では、動画が完成した時にもエージェントが知らせます。
 - 縦長にしたい時や長さを決めたい時は、そう言えばそのとおりになります。言わなければ 16:9 になり、長さは内容に合わせて決まります。動画は頼んだ言葉の言語で作られます (英語で頼めば英語の動画になります。別の言語にしたい時は「英語で」のように書きます)。
 - 手元の写真・動画は自分の素材として送られて動画に入ります。声・BGM・効果音・書体は説明文から選ばれます (自分で決めたい時は「〇〇な声の候補を探して」と頼みます)。
+- MCP コネクタでは、shell のある client は、手元の動画・音声を `nolang_assets_upload_start` → 返った URL へ PUT (`curl -T`。URL が複数なら `chunk_size` ずつに切って順に) → `nolang_assets_upload_finish` → `nolang_assets_upload_status` で素材にできます (1 ファイル 1 クレジット。画像は web か `nolang` コマンドで)。shell の無い client (claude.ai など) は NoLang の web で上げて `nolang_assets_search` で探します。
 - NoLang のテンプレートの形で作りたい時は、「商品紹介のテンプレートを探して、それで作って」のように頼みます。自分の動画の URL を添えて「この動画みたいに作って」と頼んでも同じです。
 - 完成した mp4 が欲しい時は「完成したら mp4 のリンクをちょうだい」と頼みます。「この動画のここを直して」と頼むと、元の動画を残したまま、直した動画が作られます。
 
@@ -138,7 +143,7 @@ claude.ai などの MCP コネクタを使うアプリでは、コネクタに `
 | 症状 | どうする |
 |---|---|
 | ログインの URL を開くのが遅れた | 待ち受けは案内に書かれた時間まで続く。過ぎたらもう一度「NoLang にログインして」と頼む |
-| 「claude が無い」「codex が無い」と言われる | 何もしなくてよい。プラグインが代わりに、この session の AI に原稿を書かせて作る。デスクトップアプリでは Claude Code の CLI を入れる (上の「入れる」) と次から早く始まる |
+| 「claude が無い」「codex が無い」と言われる | 何もしなくてよい。プラグインが代わりに、この session の AI に原稿を書かせて作る。デスクトップアプリでは Claude Code の CLI を入れる (上の「インストール」) と次から早く始まる |
 | つながらない・様子がおかしい | 「nolang doctor を実行して」と頼み、結果を添えて issue を作る (https://github.com/mvrks-inc/nolang-plugin/issues) |
 | 生成が失敗する・声が出ない | 原因はサーバー側にあることが多い。視聴 URL を添えて issue を作る |
 | 同時に作れる動画の数の上限と言われる | 前の動画の完成を待つ (同時に生成できる本数はプランで決まる) |
@@ -147,7 +152,7 @@ claude.ai などの MCP コネクタを使うアプリでは、コネクタに `
 
 プログラムの本体は NoLang の server が配り、プラグインが起動のたびに最新のものを取得します。普段は何もしなくてかまいません。
 
-プラグイン自体は、自動更新を on にしていれば (「入れる」参照)、Claude Code が自動で更新し、次の session から新しいバージョンが使われます。on にしていなければ、新しいバージョンがある時に、動画のリンクなどの案内に更新のコマンドが 1 日 1 回添えられます。手で更新するには、次のコマンドを実行します。
+プラグイン自体は、自動更新を on にしていれば (「インストール」参照)、Claude Code が自動で更新し、次の session から新しいバージョンが使われます。on にしていなければ、新しいバージョンがある時に、動画のリンクなどの案内に更新のコマンドが 1 日 1 回添えられます。手で更新するには、次のコマンドを実行します。
 
 ```
 claude plugin marketplace update nolang
@@ -161,7 +166,7 @@ claude plugin update nolang@nolang
 「NoLang のプラグインを入れて」と頼まれた AI エージェント向けの手順です。コマンドは 1 つずつ素のコマンドで実行し、最後に利用者がすることを伝えます。
 
 1. `claude` コマンドがある Claude Code (端末、または CLI を入れたデスクトップアプリ): `claude plugin install nolang --marketplace mvrks-inc/nolang-plugin` を実行します。入れると利用者の設定 `~/.claude/settings.json` (Windows は `%USERPROFILE%\.claude\settings.json`) に `extraKnownMarketplaces.nolang` が書かれるので、他の中身は残したまま、その中の `source` の隣に `"autoUpdate": true` を足します (自動更新が on になります)。続けて、利用者に `/reload-plugins` か新しい session を頼みます。
-2. `claude` コマンドが無いデスクトップアプリの Code タブ: 利用者の設定 `~/.claude/settings.json` (Windows は `%USERPROFILE%\.claude\settings.json`) に、自動更新を on にする次の 2 つの key を足します。file の他の中身は残し、file が無ければ作ります。次の session の開始時に Claude Code がプラグインを取得するので、利用者に新しい session を開いてもらいます。続けて、Claude Code の CLI も入れるかを利用者に尋ねます (入れるのがおすすめです。理由は上の「入れる」にあります)。入れると答えたら `curl -fsSL https://claude.ai/install.sh | bash` (Windows PowerShell では `irm https://claude.ai/install.ps1 | iex`) を実行し、新しい session を開く前に、ターミナルで `claude` を 1 回起動して claude.ai のアカウントでログインしてもらいます。
+2. `claude` コマンドが無いデスクトップアプリの Code タブ: 利用者の設定 `~/.claude/settings.json` (Windows は `%USERPROFILE%\.claude\settings.json`) に、自動更新を on にする次の 2 つの key を足します。file の他の中身は残し、file が無ければ作ります。次の session の開始時に Claude Code がプラグインを取得するので、利用者に新しい session を開いてもらいます。続けて、Claude Code の CLI も入れるかを利用者に尋ねます (入れるのがおすすめです。理由は上の「インストール」にあります)。入れると答えたら `curl -fsSL https://claude.ai/install.sh | bash` (Windows PowerShell では `irm https://claude.ai/install.ps1 | iex`) を実行し、新しい session を開く前に、ターミナルで `claude` を 1 回起動して claude.ai のアカウントでログインしてもらいます。
 
    ```json
    {
@@ -171,6 +176,6 @@ claude plugin update nolang@nolang
    ```
 3. Codex: `codex plugin marketplace add mvrks-inc/nolang-plugin` → `codex plugin add nolang@nolang` の順に実行し、利用者に新しい session を頼みます。
 4. Antigravity: `agy plugin install https://github.com/mvrks-inc/nolang-plugin` を実行し、利用者に新しい会話を頼みます。
-5. Grok Bot: 上の「入れる」の Grok Bot の手順 (自分で足すコネクタを足し、**Connect** を押す) を利用者に伝えます。
-6. Cowork・claude.ai・その他のアプリ: エージェントは自分では入れられません。Cowork なら上の「入れる」の手順を、プラグインの無いアプリなら MCP コネクタの URL `https://api.no-lang.com/agent/mcp` を利用者に伝えます。
+5. Grok Bot: 上の「インストール」の Grok Bot の手順 (自分で足すコネクタを足し、**Connect** を押す) を利用者に伝えます。
+6. Cowork・claude.ai・その他のアプリ: エージェントは自分では入れられません。Cowork なら上の「インストール」の手順を、プラグインの無いアプリなら MCP コネクタの URL `https://api.no-lang.com/agent/mcp` を利用者に伝えます。
 7. `node` が無い (`node --version` が失敗するか 20 未満): 最初の動画の前に、https://nodejs.org/ (かパッケージマネージャー) で Node.js 20 以上を入れてもらいます。

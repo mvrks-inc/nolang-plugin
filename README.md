@@ -7,10 +7,6 @@ https://github.com/user-attachments/assets/6c1969ec-39c9-46ad-9b5b-1e27094bf0ee
 
 <sub>Made with NoLang Skill (18 seconds). [Music](https://otologic.jp/free/bgm/short-loop01.html) and sound effects by [Otologic](https://otologic.jp/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).</sub>
 
-1. Follow the [installation instructions](#install-once) for your agent (one command for Claude Code, two for Codex), then restart it.
-2. Ask: "Make a 60-second video introducing what you can do with NoLang, the AI video generator".
-3. The first time, you are asked to sign in to NoLang in the browser. You need a NoLang account, which you can create on that screen (see [plans and pricing](https://no-lang.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)). A watch link appears in 1–2 minutes, and the video is kept in your NoLang account.
-
 **NoLang Skill** is the name for the two ways to use NoLang from AI agents: this plugin and the MCP connector. This repository distributes the plugin (Apache-2.0).
 
 The way depends on the AI tool. Install only one per AI tool: the plugin or the MCP connector (in Antigravity, where both work, choose one).
@@ -25,7 +21,15 @@ The way depends on the AI tool. Install only one per AI tool: the plugin or the 
 | Grok Bot | MCP connector `https://api.no-lang.com/agent/mcp` (add it as a custom connector; see "Install") |
 | claude.ai, the ChatGPT app, Gemini, Cursor and other clients | MCP connector `https://api.no-lang.com/agent/mcp` |
 
-## Install (once)
+## Quick start
+
+1. Follow the [installation instructions](#install-first-time-only) for your agent, then restart it.
+2. Ask: "Make a 60-second video introducing what you can do with NoLang, the AI video generator".
+3. The first time, you are asked to sign in to NoLang in the browser. A watch link appears 1–2 minutes after you ask for the video.
+
+NoLang has a free plan, on which you can make up to 3 videos to try it out (see [plans and pricing](https://no-lang.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=nolang-plugin)).
+
+## Install (first time only)
 
 The plugin needs **Node.js 20 or later** (Claude Code does not include it; install it from [nodejs.org](https://nodejs.org/)). For the MCP connector, install nothing; just add it to your app.
 
@@ -108,6 +112,7 @@ Make a video explaining tips for working from home, with a calm female voice and
 - A watch URL appears in 1–2 minutes. In Claude Code, the link also appears in a notification, before the agent's reply. You can play the video while it is still being generated; the rest grows while you watch. In Claude Code, the agent also tells you when the video is complete.
 - If you ask for a vertical video or state a length, you get that. If you don't, the video is 16:9 and the length is set to fit the content. The video is made in the language of your request (ask in English and you get an English video. For a different language, write something like "in Japanese").
 - Local photos and videos are uploaded as your own assets and used in the video. Voice, BGM, sound effects and fonts are chosen from descriptions (to decide yourself, say "find candidates for a ... voice").
+- With the MCP connector, a client with a shell can make local videos and audio your assets with `nolang_assets_upload_start` → a PUT of the file to the returned URL (`curl -T`; with several URLs, send `chunk_size` pieces in order) → `nolang_assets_upload_finish` → `nolang_assets_upload_status` (1 credit per file; upload images on the web or with the `nolang` command). A client without a shell (claude.ai, etc.) cannot send files: upload them on NoLang's web and find them with `nolang_assets_search`.
 - To make a video in the form of a NoLang template, say something like "find a template for a product introduction and make it with that". "Make it like this video" with the URL of one of your own videos works the same way.
 - If you want the finished mp4, say "give me the mp4 link when it's done". "Fix this part of this video" makes a fixed video and keeps the original video.
 
