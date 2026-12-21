@@ -1,13 +1,13 @@
 {
   "name": "nolang-plugin",
   "private": true,
-  "description": "NoLang Skill: the Claude Code / Codex plugin (the make-video skill, the hooks and the bootstrap of the nolang command)",
+  "description": "NoLang Skill: the Claude Code / Codex / Antigravity plugin (the make-video skill, the hooks and the bootstrap of the nolang command)",
   "type": "module",
   "scripts": {
     "test": "npm --prefix packages/cli test",
     "build": "node scripts/build-plugins.mjs",
     "check": "node scripts/build-plugins.mjs --check && npm test",
-    "validate": "claude plugin validate . && claude plugin validate plugins/nolang"
+    "validate": "claude plugin validate . && claude plugin validate plugins/nolang && agy plugin validate plugins/nolang"
   },
   "engines": {
     "node": ">=20"

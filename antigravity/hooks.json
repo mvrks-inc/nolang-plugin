@@ -1,0 +1,16 @@
+{
+  "nolang": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_to_file|write_file|view_file|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v node >/dev/null 2>&1 || exit 0; node \"./hooks/allow-nolang.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
