@@ -1,0 +1,20 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "nolang",
+  "displayName": "NoLang",
+  "description": "NoLang Skill: make videos from Antigravity. Your agent writes the script and the screens; NoLang adds the voice, pictures and BGM and renders the video.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Make a 60-second video introducing what you can do with NoLang, the AI video generator",
+    "Make a video explaining tips for working from home, with a calm female voice and piano BGM",
+    "Make a 30-second vertical video announcing next week's study session on using generative AI at work"
+  ],
+  "author": {
+    "name": "mvrx",
+    "url": "https://no-lang.com"
+  },
+  "homepage": "https://no-lang.com/feature/nolang-skill",
+  "repository": "https://github.com/mvrks-inc/nolang-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["nolang", "video", "video-generation", "narration", "explainer-video"]
+}

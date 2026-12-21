@@ -4,5 +4,9 @@
   "author": {
     "name": "mvrx"
   },
+  "agents": [
+    "./claude-agents/video-author.md",
+    "./claude-agents/video-worker.md"
+  ],
   "license": "Apache-2.0"
 }
