@@ -5,7 +5,7 @@
 // or templates does not stop. It approves exactly three things:
 //   1. one plain command of this plugin's own CLI (`node <plugin>/cli/nolang.mjs …`) that cannot send a local file:
 //      `auth status`, `account` with no flag (it only reads the account), `assets search <kind> '<text>'`,
-//      `templates ['<text>']`,
+//      `templates ['<text>']`, `<command> --help` and `draft docs` (they print the CLI's own help and where its docs are),
 //      `job take <dir> <tier>`, `wait <dir>`, `status <video_id> [--wait] [--until …]` (it only reads a video's state), and `make <dir>`
 //      with the flags listed in MAKE_FLAGS (any `--engine`). <dir> is a directory inside the working directory. A subagent
 //      (a video worker) gets only `job take`
@@ -141,6 +141,8 @@ export function isPlumbingCommand(command, pluginRoot, cwd, { subagent = false }
   const dir = runDir(cwd);
   if (verb === "job") return fits(args, { positionals: [is("take"), dir, TIER], flags: { timeout: SECONDS } });
   if (subagent) return false;
+  if (/^[a-z]+$/.test(verb ?? "") && args.length === 1 && args[0] === "--help") return true; // prints the help and does nothing else
+  if (verb === "draft") return fits(args, { positionals: [is("docs")] });
   if (verb === "auth") return fits(args, { positionals: [is("status")] });
   if (verb === "account") return fits(args, { positionals: [] });
   // `assets search <kind> '<text>'`, or `assets search <kind> --mine` with no text

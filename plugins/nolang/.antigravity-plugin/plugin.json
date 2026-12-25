@@ -3,7 +3,7 @@
   "name": "nolang",
   "displayName": "NoLang",
   "description": "NoLang Skill: make videos from Antigravity. Your agent writes the script and the screens; NoLang adds the voice, pictures and BGM and renders the video.",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Make a 60-second video introducing what you can do with NoLang, the AI video generator",
